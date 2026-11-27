@@ -1,0 +1,144 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="reservasi-arena-book" name="Activity Diagram Membuat Reservasi">
+    <mxGraphModel dx="1351" dy="601" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="1150" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lane_customer" parent="1" style="swimlane;html=1;startSize=34;horizontal=0;rounded=0;collapsible=0;fillColor=#e1f5fe;swimlaneFillColor=#ffffff;strokeColor=#4a86c5;fontStyle=1;fontSize=16;align=center;verticalAlign=top;" value="Pelanggan" vertex="1">
+          <mxGeometry height="1020" width="390" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pre" parent="lane_customer" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=left;spacing=6;" value="Prasyarat:&lt;br&gt;Pelanggan sudah login" vertex="1">
+          <mxGeometry height="55" width="190" x="37.5" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="lane_customer" style="ellipse;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="24" width="24" x="280.5" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="choose_field" parent="lane_customer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" value="Memilih lapangan&lt;br&gt;dan tanggal" vertex="1">
+          <mxGeometry height="60" width="165" x="60" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="choose_time" parent="lane_customer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" value="Memilih jam mulai&lt;br&gt;dan jam selesai" vertex="1">
+          <mxGeometry height="60" width="165" x="125" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="fill_data" parent="lane_customer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" value="Mengisi data reservasi" vertex="1">
+          <mxGeometry height="55" width="165" x="210" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="confirm" parent="lane_customer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" value="Mengonfirmasi&lt;br&gt;pemesanan" vertex="1">
+          <mxGeometry height="60" width="165" x="210" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="choose_again" parent="lane_customer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" value="Memilih waktu lain&lt;br&gt;atau membatalkan" vertex="1">
+          <mxGeometry height="60" width="165" x="170" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="cancel_end" parent="lane_customer" style="ellipse;shape=doubleEllipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" value="Reservasi dibatalkan" vertex="1">
+          <mxGeometry height="45" width="125" x="125" y="925" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_system" parent="1" style="swimlane;html=1;startSize=34;horizontal=0;rounded=0;collapsible=0;fillColor=#e8f5e9;swimlaneFillColor=#ffffff;strokeColor=#6aa84f;fontStyle=1;fontSize=16;align=center;verticalAlign=top;" value="Sistem" vertex="1">
+          <mxGeometry height="1020" width="470" x="430" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="show_schedule" parent="lane_system" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" value="Menampilkan jadwal&lt;br&gt;ketersediaan lapangan" vertex="1">
+          <mxGeometry height="60" width="210" x="135" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="check" parent="lane_system" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" value="Memeriksa ketersediaan&lt;br&gt;jadwal" vertex="1">
+          <mxGeometry height="60" width="190" x="155" y="357.5" as="geometry" />
+        </mxCell>
+        <mxCell id="decision" parent="lane_system" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;" value="Jadwal tersedia?" vertex="1">
+          <mxGeometry height="85" width="110" x="235" y="467.5" as="geometry" />
+        </mxCell>
+        <mxCell id="not_available" parent="lane_system" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" value="Menampilkan pemberitahuan:&lt;br&gt;jadwal tidak tersedia" vertex="1">
+          <mxGeometry height="65" width="190" x="62.5" y="575" as="geometry" />
+        </mxCell>
+        <mxCell id="calculate" parent="lane_system" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" value="Menghitung biaya&lt;br&gt;reservasi" vertex="1">
+          <mxGeometry height="60" width="165" x="295" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="save" parent="lane_system" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" value="Menyimpan reservasi&lt;br&gt;dan membuat kode reservasi" vertex="1">
+          <mxGeometry height="65" width="165" x="62.5" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="proof" parent="lane_system" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" value="Menampilkan bukti&lt;br&gt;reservasi" vertex="1">
+          <mxGeometry height="60" width="165" x="62.5" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="end" parent="lane_system" style="ellipse;shape=doubleEllipse;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="380" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="QgD-RuKwy221EHtPsKEg-2" parent="lane_system" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Selesai" vertex="1">
+          <mxGeometry height="2" width="60" x="252.5" y="868" as="geometry" />
+        </mxCell>
+        <mxCell id="QgD-RuKwy221EHtPsKEg-3" edge="1" parent="lane_system" source="proof" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeWidth=1.5;" target="QgD-RuKwy221EHtPsKEg-2" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="228" y="970" as="sourcePoint" />
+            <mxPoint x="393" y="896" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_proof" edge="1" parent="lane_system" source="QgD-RuKwy221EHtPsKEg-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.5;" target="end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.5;" target="choose_field" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="312.5" y="90" />
+              <mxPoint x="162.5" y="90" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="choose_field" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.5;" target="show_schedule" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="show_schedule" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.5;" target="choose_time" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="680" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="choose_time" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.5;" target="fill_data" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="fill_data" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.5;" target="check" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="check" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.5;" target="decision" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_yes" edge="1" parent="1" source="decision" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="calculate" value="[Ya]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_no" edge="1" parent="1" source="decision" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" target="not_available" value="[Tidak]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_notice" edge="1" parent="1" source="not_available" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.5;" target="choose_again" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="627.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_retry" edge="1" parent="1" source="choose_again" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0;exitY=0.5;entryX=0;entryY=0.5;exitDx=0;exitDy=0;" target="choose_time" value="[Pilih waktu lain]">
+          <mxGeometry relative="1" x="-0.1728" as="geometry">
+            <Array as="points">
+              <mxPoint x="100" y="860" />
+              <mxPoint x="100" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cancel" edge="1" parent="1" source="choose_again" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cancel_end" value="[Batalkan]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_calc" edge="1" parent="1" source="calculate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.5;" target="confirm" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_confirm" edge="1" parent="1" source="confirm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.5;" target="save" value="">
+          <mxGeometry relative="1" x="0.5416" as="geometry">
+            <Array as="points">
+              <mxPoint x="322.5" y="760" />
+              <mxPoint x="575" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_save" edge="1" parent="1" source="save" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.5;" target="proof" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note_guard" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=left;spacing=6;" value="Guard:&lt;br&gt;[Ya] = jadwal tersedia&lt;br&gt;[Tidak] = jadwal sudah dipesan&lt;br&gt;[Pilih waktu lain] = kembali memilih jam&lt;br&gt;[Batalkan] = proses reservasi selesai" vertex="1">
+          <mxGeometry height="70" width="880" x="20" y="1055" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
