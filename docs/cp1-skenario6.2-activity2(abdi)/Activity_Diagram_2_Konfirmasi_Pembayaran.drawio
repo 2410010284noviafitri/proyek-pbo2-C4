@@ -1,0 +1,107 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="activity-konfirmasi" name="Activity Konfirmasi Pembayaran">
+    <mxGraphModel dx="757" dy="381" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lane1" parent="1" style="swimlane;horizontal=1;startSize=30;html=1;fillColor=#f7f9fc;strokeColor=#666666;" value="Pelanggan" vertex="1">
+          <mxGeometry height="790" width="430" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="lane1" style="ellipse;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="22" width="22" x="190" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" parent="lane1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f8fc;strokeColor=#315b8a;" value="Kirim bukti pembayaran" vertex="1">
+          <mxGeometry height="55" width="190" x="85" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" parent="lane1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f8fc;strokeColor=#315b8a;" value="Buka detail reservasi" vertex="1">
+          <mxGeometry height="55" width="190" x="85" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="lane1" source="start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="n1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="lane1" source="n1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="n2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ubfrUUlfbfm4D-9Y-e2x-5" parent="lane1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Mulai" vertex="1">
+          <mxGeometry height="30" width="60" x="220" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="ubfrUUlfbfm4D-9Y-e2x-6" parent="lane1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Selesai - Bukti perlu diperbaiki" vertex="1">
+          <mxGeometry height="30" width="175" x="190" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="lane2" parent="1" style="swimlane;horizontal=1;startSize=30;html=1;fillColor=#f7f9fc;strokeColor=#666666;" value="Sistem" vertex="1">
+          <mxGeometry height="790" width="430" x="450" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" parent="lane2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f8fc;strokeColor=#315b8a;" value="Simpan bukti dan ubah status menjadi Menunggu Konfirmasi" vertex="1">
+          <mxGeometry height="70" width="200" x="140" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" parent="lane2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f8fc;strokeColor=#315b8a;" value="Ubah status menjadi Perlu Perbaikan dan beri tahu pelanggan" vertex="1">
+          <mxGeometry height="65" width="200" x="150" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" parent="lane2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f8fc;strokeColor=#315b8a;" value="Ubah status menjadi Lunas dan simpan konfirmasi" vertex="1">
+          <mxGeometry height="65" width="200" x="150" y="528" as="geometry" />
+        </mxCell>
+        <mxCell id="end1" parent="lane2" style="doubleEllipse;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="24" width="24" x="30" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="lane2" source="n6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="end1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ubfrUUlfbfm4D-9Y-e2x-7" parent="lane2" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Selesai - Pembayaran Lunas" vertex="1">
+          <mxGeometry height="30" width="175" x="69" y="744" as="geometry" />
+        </mxCell>
+        <mxCell id="lane3" parent="1" style="swimlane;horizontal=1;startSize=30;html=1;fillColor=#f7f9fc;strokeColor=#666666;" value="Admin" vertex="1">
+          <mxGeometry height="790" width="430" x="880" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" parent="lane3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f8fc;strokeColor=#315b8a;" value="Periksa bukti pembayaran" vertex="1">
+          <mxGeometry height="60" width="190" x="130" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" parent="lane3" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff7e6;strokeColor=#9a6b18;" value="Bukti valid?" vertex="1">
+          <mxGeometry height="80" width="100" x="270" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="lane3" source="n4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="d1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" parent="lane3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f8fc;strokeColor=#315b8a;" value="Konfirmasi pembayaran" vertex="1">
+          <mxGeometry height="55" width="190" x="120" y="533" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="lane3" source="d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="n5" value="[Valid]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="490" />
+              <mxPoint x="235" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n7" parent="lane3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f8fc;strokeColor=#315b8a;" value="Tolak bukti dan masukkan alasan" vertex="1">
+          <mxGeometry height="55" width="190" x="225" y="671" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="lane3" source="d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="n7" value="[Tidak Valid]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="490" />
+              <mxPoint x="370" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="end2" parent="1" style="doubleEllipse;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="24" width="24" x="185" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="n2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="n3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="n3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="n4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="n5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="n6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="n7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="n8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="n8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="end2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
