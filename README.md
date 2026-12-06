@@ -2,16 +2,28 @@
 
 ## Deklarasi Penggunaan AI
 
-## CheckPoint 1
+### CheckPoint 1
 
-Kami dari kelompok C4 yang beranggotakan Novia Fitri, Ridho Kamaal, Ricky Abdillah, dan Muhammad Diva Saputra ingin menyampaikan keterlibatan penggunaan alat AI (**Claude**) dalam proses pengerjaan tugas kelompok ini.
+Dalam pengerjaan Checkpoint 1 ini, kami dari kelompok C4 (Novia Fitri, Ridho Kamaal, Ricky Abdillah, dan Muhammad Diva Saputra) menggunakan bantuan AI (**Claude**) sebagai referensi belajar saat menyusun dokumen kebutuhan sistem.
 
-**Pemanfaatan AI:**
-- Membantu kami memahami konsep dasar *use case diagram*, *activity diagram*, serta alur kerja kolaborasi menggunakan Git dan GitHub.
-- Membantu menyusun dan merapikan draf kalimat pada bagian dokumen masing-masing (analisis masalah, kebutuhan sistem, hingga skenario *use case*).
-- Memeriksa keselarasan penamaan aktor dan istilah sistem agar konsisten di seluruh bagian dokumen.
+**Hal yang dibantu oleh AI:**
+- Memahami cara memetakan alur reservasi lapangan ke dalam *use case diagram* dan *activity diagram*, serta mempelajari dasar penggunaan Git dan GitHub untuk kerja kelompok.
+- Merapikan tata bahasa pada draf tulisan masing-masing anggota (bagian analisis masalah, kebutuhan sistem, dan skenario *use case*) agar lebih enak dibaca.
+- Mengecek keseragaman penulisan nama aktor (*Admin* dan *Pelanggan*) serta istilah di seluruh bagian dokumen.
 
-**Bagian yang kami kerjakan secara mandiri:**
-Meskipun memanfaatkan AI sebagai sarana bantu belajar dan penulisan, penentuan topik aplikasi, perancangan desain sistem, pengecekan serta penyesuaian hasil agar sesuai dengan ketentuan tugas, pengelolaan repositori GitHub (*commit* dan *pull request*), hingga penggabungan dokumen akhir sepenuhnya kami kerjakan sendiri secara berkelompok.
+**Hal yang kami kerjakan sendiri:**
+Penentuan topik **ArenaBook**, aturan bisnis reservasi, pembuatan diagram, penyesuaian isi dokumen dengan ketentuan tugas, pengelolaan repositori GitHub, serta penggabungan dokumen akhir dikerjakan langsung oleh anggota kelompok sesuai pembagian tugas.
 
-Kami memahami secara menyeluruh isi dari dokumen yang kami kumpulkan dan siap untuk menjelaskannya apabila diperlukan.
+---
+
+### CheckPoint 2
+
+Pada tahap Checkpoint 2, kami menggunakan **Claude** dan **Gemini** sebagai tempat bertanya dan mencari referensi saat mulai mengimplementasikan rancangan ke dalam proyek Java Maven.
+
+**Hal yang dibantu oleh AI:**
+- Memahami penerapan konsep *layered architecture* pada *class diagram* serta pembagian paket proyek (`model`, `dao`, `dao.memori`, dan `view`) di NetBeans.
+- Mencari solusi saat menemui error atau kendala teknis pada tampilan Java Swing dengan tema FlatLaf (seperti pengaturan `LapanganTableModel`, `PanelLapangan`, dan `DialogLapangan`), serta saat mengatasi *merge conflict* pada berkas dokumen dan *pull request* di GitHub.
+- Merapikan kalimat pada revisi dokumen kebutuhan agar sesuai dengan struktur kode yang dibuat.
+
+**Hal yang kami kerjakan sendiri:**
+Perancangan struktur kelas, penulisan dan pengujian kode di setiap modul, pembuatan tampilan form di NetBeans, pengelolaan *branch*, *commit*, dan *pull request* di GitHub, hingga penyusunan dokumen revisi dikerjakan langsung oleh kelompok kami.
