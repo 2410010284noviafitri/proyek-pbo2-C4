@@ -9,13 +9,24 @@ import java.util.List;
 import java.util.Locale;
 import javax.swing.table.AbstractTableModel;
 
-/** Menampilkan daftar Lapangan di JTable. Seluruh data diganti setiap kali dimuat ulang. */
+
+/**
+ *
+ * @author Ricky Abdillah
+ */
 public class LapanganTableModel extends AbstractTableModel {
-    private static final String[] KOLOM = {"Nama", "Jenis Olahraga", "Tarif per Jam", "Status"};
+  
+        private final String[] kolom = {
+        "Nama",
+        "Jenis Olahraga",
+        "Tarif per Jam",
+        "Status"
+    };
+
     private List<Lapangan> data = List.of();
 
-    public void setData(List<Lapangan> dataBaru) {
-        data = List.copyOf(dataBaru);
+    public void setData(List<Lapangan> data) {
+        this.data = List.copyOf(data);
         fireTableDataChanged();
     }
 
@@ -30,22 +41,28 @@ public class LapanganTableModel extends AbstractTableModel {
 
     @Override
     public int getColumnCount() {
-        return KOLOM.length;
+        return kolom.length;
     }
 
     @Override
     public String getColumnName(int kolom) {
-        return KOLOM[kolom];
+        return this.kolom[kolom];
     }
 
     @Override
     public Object getValueAt(int baris, int kolom) {
-        Lapangan l = data.get(baris);
+        Lapangan lapangan = data.get(baris);
+
         return switch (kolom) {
-            case 0 -> l.nama();
-            case 1 -> l.jenisOlahraga();
-            case 2 -> String.format(Locale.forLanguageTag("id-ID"), "Rp %,.0f", l.tarifPerJam());
-            default -> l.aktif() ? "Aktif" : "Nonaktif";
+            case 0 -> lapangan.nama();
+            case 1 -> lapangan.jenisOlahraga();
+            case 2 -> String.format(
+                    Locale.forLanguageTag("id-ID"),
+                    "Rp %,.0f",
+                    lapangan.tarifPerJam()
+            );
+            case 3 -> lapangan.aktif() ? "Aktif" : "Tidak Aktif";
+            default -> null;
         };
-    }
+    }    
 }
