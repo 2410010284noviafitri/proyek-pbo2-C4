@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package id.ac.uniska.pbo2.arenabook.config;
 
 import java.io.IOException;
@@ -12,11 +9,11 @@ import java.sql.SQLException;
 import java.util.Properties;
 
 /**
- *
- * @author user
+ * Satu-satunya tempat yang mengetahui cara membuka koneksi database.
+ * Konfigurasi dibaca dari config.properties di classpath.
  */
-public class Database {
-   
+public final class Database {
+
     private static final Properties PROPERTIES = new Properties();
 
     static {
@@ -32,15 +29,25 @@ public class Database {
             PROPERTIES.load(input);
 
         } catch (IOException e) {
-            throw new RuntimeException("Gagal membaca konfigurasi database.", e);
+            throw new RuntimeException(
+                    "Gagal membaca konfigurasi database.", e
+            );
         }
+    }
+
+    private Database() {
+        // Kelas utilitas, tidak perlu dibuat object.
     }
 
     public static Connection getConnection() throws SQLException {
         String url = PROPERTIES.getProperty("db.url");
         String user = PROPERTIES.getProperty("db.user");
-        String password = PROPERTIES.getProperty("db.password");
+        String password = PROPERTIES.getProperty("db.password", "");
 
         return DriverManager.getConnection(url, user, password);
-    } 
+    }
+
+    public static Connection buka() throws SQLException {
+        return getConnection();
+    }
 }
