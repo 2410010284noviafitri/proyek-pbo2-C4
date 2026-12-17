@@ -32,12 +32,52 @@ Perancangan struktur kelas, penulisan dan pengujian kode di setiap modul, pembua
 
 ### CheckPoint 3
 
-Pada tahap Checkpoint 3 ini, kami memakai **Claude** dan **Gemini** buat cari referensi dan bantu cek error saat memindahkan penyimpanan data Lapangan dan Pelanggan dari memori ke MySQL, plus merapikan alur CRUD dan tampilan aplikasinya.
+Aplikasi desktop reservasi lapangan olahraga berbasis Java (Swing & JDBC) dengan penyimpanan data menggunakan MySQL. Pada Checkpoint 3 ini, pengelolaan data modul **Lapangan** dan **Pelanggan** sudah terhubung ke database MySQL lewat Laragon lengkap dengan validasi input dan penanganan error.
 
-**Hal yang dibantu oleh AI:**
+---
+
+## Anggota Kelompok (Kelas 5C - Kelompok C4)
+
+- **Novia Fitri** (2410010284)
+- **Ridho Kamaal** (2410010059)
+- **Ricky Abdillah** (2410010448)
+- **Muhammad Diva Saputra** (2410010361)
+
+---
+
+## Cara Menjalankan Aplikasi
+
+1. **Tarik Perubahan Terbaru dari GitHub (`main`)**
+   - Buka terminal / Git Bash di folder proyek `proyek-pbo2-C4`.
+   - Pindah ke branch `main` lalu tarik pembaruan terbaru:
+     ```bash
+     git checkout main
+     git pull origin main
+     ```
+
+2. **Nyalakan MySQL di Laragon**
+   - Buka **Laragon**, lalu klik **Start** / **Start All** agar layanan **MySQL** aktif.
+   - Pastikan database `arenabook` sudah tersedia dan terisi tabel serta data awal dari file `arenabook.sql`.
+
+3. **Atur Konfigurasi Koneksi Database**
+   - Salin file `config.example.properties` menjadi `config.properties`.
+   - Sesuaikan *host*, nama *database*, *username*, dan *password* MySQL di `config.properties` sesuai pengaturan Laragon lokalmu *(file ini sengaja tidak di-push ke GitHub)*.
+
+4. **Buka & Jalankan di NetBeans**
+   - Buka proyek `proyek-pbo2-C4` di **NetBeans** (pastikan berada di branch `[main]`).
+   - Klik kanan proyek → **Clean and Build** (agar perubahan terbaru dan *dependencies* Maven termuat rapi), lalu jalankan **`AplikasiArenaBook.java`**.
+
+---
+
+## Deklarasi Penggunaan AI — Checkpoint 3
+
+Pada tahap Checkpoint 3 ini, kami memakai **Claude** dan **Gemini** buat cari referensi dan bantu cek error saat memindahkan penyimpanan data Lapangan dan Pelanggan dari memori ke MySQL, plus merapikan alur CRUD dan penanganan error aplikasinya.
+
+### Hal yang dibantu oleh AI:
 - Memahami cara menyambungkan Java ke MySQL lewat JDBC, memakai `PreparedStatement`, membuat `DataAksesException`, serta mengatur konfigurasi lewat `config.example.properties` dan `config.properties` (tanpa ikut ke-push ke GitHub).
-- Mencari solusi saat muncul *error* koneksi atau *query*, mengecek validasi input di `DialogPelanggan` (nama, nomor telepon, email, alamat), serta menyamakan alur pemanggilan antar-lapisan (`config`, `dao`, `dao.jdbc`, `controller`, dan `view`).
-- Menelusuri masalah saat kerja kelompok di Git dan GitHub, seperti merapikan konflik di `pom.xml` dan menyinkronkan perubahan antar-*branch* lewat `git pull` dan `pull request`.
+- Mencari solusi saat muncul *error* koneksi atau *query*, mengecek validasi input (seperti format nomor telepon, email, dan tarif > 0), pengecekan duplikat nomor telepon, penolakan hapus data berelasi reservasi, serta menyamakan alur pemanggilan antar-lapisan (`config`, `dao`, `dao.jdbc`, `dao.memori`, `controller`, dan `view`).
+- Menelusuri masalah saat kerja kelompok di Git dan GitHub, seperti merapikan konflik di `pom.xml`, menyinkronkan perubahan antar-*branch* lewat `pull request` dan `git pull`, serta menyusun skenario *testing* dan alur demo.
 
-**Hal yang kami kerjakan sendiri:**
-Menjalankan `arenabook.sql` di MySQL, menulis `Database.java`, mengerjakan CRUD Lapangan dan Pelanggan (DAO JDBC, controller, `PelangganTableModel`, `PanelPelanggan`, `JendelaUtama`, dan `AplikasiArenaBook`) sesuai pembagian tugas masing-masing, melakukan tes bersama di NetBeans, serta memperbarui dokumen dan `README.md` dikerjakan sendiri oleh kelompok kami.
+### Hal yang kami kerjakan sendiri:
+Menjalankan MySQL lewat Laragon dan menyiapkan data awal *database* `arenabook.sql`, menulis `Database.java`, mengerjakan CRUD Lapangan dan Pelanggan (DAO JDBC, DAO memori, controller, tabel model, panel/dialog, `JendelaUtama`, dan `AplikasiArenaBook`) sesuai pembagian tugas masing-masing, melakukan tes dan perekaman demo di NetBeans, serta memperbarui dokumen dan `README.md` dikerjakan sendiri oleh kelompok kami.
+
