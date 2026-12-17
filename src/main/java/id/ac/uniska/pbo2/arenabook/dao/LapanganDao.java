@@ -17,6 +17,9 @@ public interface LapanganDao {
     /** Mengembalikan null jika tidak ditemukan. */
     Lapangan cariId(int id);
 
+    /** Mengembalikan null jika tidak ada lapangan dengan nama itu. */
+    Lapangan cariNama(String nama);
+
     /** Menyimpan lapangan baru dan mengembalikan lapangan dengan id yang sudah terisi. */
     Lapangan tambah(Lapangan lapangan);
 

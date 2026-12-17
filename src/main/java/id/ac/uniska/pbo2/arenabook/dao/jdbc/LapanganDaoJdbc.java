@@ -13,6 +13,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -102,6 +103,24 @@ public class LapanganDaoJdbc implements LapanganDao {
     }
 
     @Override
+    public Lapangan cariNama(String nama) {
+        String sql = "SELECT * FROM lapangan WHERE nama = ?";
+
+        try (Connection conn = Database.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, nama);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? map(rs) : null;
+            }
+
+        } catch (SQLException e) {
+            throw new DataAksesException("Gagal mencari lapangan berdasarkan nama.", e);
+        }
+    }
+
+    @Override
     public Lapangan tambah(Lapangan lapangan) {
         String sql = """
                 INSERT INTO lapangan
@@ -167,6 +186,9 @@ public class LapanganDaoJdbc implements LapanganDao {
             ps.setInt(1, id);
             ps.executeUpdate();
 
+        } catch (SQLIntegrityConstraintViolationException e) {
+            throw new DataAksesException(
+                    "Lapangan tidak dapat dihapus karena sudah memiliki riwayat reservasi.", e);
         } catch (SQLException e) {
             throw new DataAksesException("Gagal menghapus data lapangan.", e);
         }
