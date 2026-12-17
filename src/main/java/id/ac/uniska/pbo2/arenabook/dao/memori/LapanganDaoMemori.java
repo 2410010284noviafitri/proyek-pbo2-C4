@@ -49,6 +49,19 @@ public class LapanganDaoMemori implements LapanganDao {
     }
 
     @Override
+    public Lapangan cariNama(String nama) {
+        if (nama == null) {
+            return null;
+        }
+        for (Lapangan l : daftar) {
+            if (l.nama().equalsIgnoreCase(nama)) {
+                return l;
+            }
+        }
+        return null;
+    }
+
+    @Override
     public Lapangan tambah(Lapangan lapangan) {
         Lapangan baru = lapangan.denganId(++idTerakhir);
         daftar.add(baru);
