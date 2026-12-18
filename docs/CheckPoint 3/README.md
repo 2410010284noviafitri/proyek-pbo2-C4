@@ -15,7 +15,7 @@ Aplikasi desktop reservasi lapangan olahraga berbasis Java (Swing & JDBC) dengan
 
 ---
 
-Link Video Demo CP 4 : https://drive.google.com/drive/folders/10ZMG7V-I5PvLJlmE4Jizz9-1pKGbE0_U?usp=sharing
+Link Video Demo CP 3 : https://drive.google.com/drive/folders/10ZMG7V-I5PvLJlmE4Jizz9-1pKGbE0_U?usp=sharing
 ---
 
 ## Cara Menjalankan Aplikasi
