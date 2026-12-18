@@ -50,6 +50,3 @@ Pada tahap Checkpoint 3 ini, kami memakai **Claude** dan **Gemini** buat cari re
 - Memahami cara menyambungkan Java ke MySQL lewat JDBC, memakai `PreparedStatement`, membuat `DataAksesException`, serta mengatur konfigurasi lewat `config.example.properties` dan `config.properties` (tanpa ikut ke-push ke GitHub).
 - Mencari solusi saat muncul *error* koneksi atau *query*, mengecek validasi input (seperti format nomor telepon, email, dan tarif > 0), pengecekan duplikat nomor telepon, penolakan hapus data berelasi reservasi, serta menyamakan alur pemanggilan antar-lapisan (`config`, `dao`, `dao.jdbc`, `dao.memori`, `controller`, dan `view`).
 - Menelusuri masalah saat kerja kelompok di Git dan GitHub, seperti merapikan konflik di `pom.xml`, menyinkronkan perubahan antar-*branch* lewat `pull request` dan `git pull`, serta menyusun skenario *testing* dan alur demo.
-```[cite: 2, 3]
-
-Kalau ada file lain atau catatan khusus dari *commit* semalam yang mau ikut disebut di bagianmu, tinggal bilang aja!
