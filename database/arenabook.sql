@@ -96,6 +96,13 @@ INSERT INTO pelanggan (nama, no_telepon, email, alamat) VALUES
 ('Rina Wulandari', '081200000004', 'rina@example.com', 'Jl. Kayu Tangi, Banjarmasin'),
 ('Dedi Kurniawan', '081200000005', 'dedi@example.com', 'Jl. Pangeran Antasari, Banjarmasin');
 
--- Satu reservasi contoh, supaya pesan "tidak bisa dihapus" bisa didemokan
-INSERT INTO reservasi (kode, pelanggan_id, lapangan_id, tanggal, jam_mulai, jam_selesai, status, biaya)
-VALUES ('RSV-0001', 1, 1, '2026-12-20', '19:00:00', '21:00:00', 'Aktif', 300000);
+-- Data contoh reservasi dan pembayaran (CP4)
+INSERT INTO reservasi (kode, pelanggan_id, lapangan_id, tanggal, jam_mulai, jam_selesai, status, biaya) VALUES
+('RSV-0001', 1, 1, '2026-12-20', '19:00:00', '21:00:00', 'DIKONFIRMASI', 300000),
+('RSV-0002', 2, 3, CURDATE() + INTERVAL 7 DAY, '10:00:00', '11:00:00', 'MENUNGGU_PEMBAYARAN', 50000),
+('RSV-0003', 3, 2, CURDATE() + INTERVAL 8 DAY, '16:00:00', '18:00:00', 'MENUNGGU_KONFIRMASI', 240000);
+
+INSERT INTO pembayaran (reservasi_id, bukti_pembayaran, jumlah, status, tanggal_pembayaran, tanggal_konfirmasi)
+VALUES
+(1, 'bukti-budi.jpg', 300000, 'DIKONFIRMASI', '2026-12-18 10:00:00', '2026-12-18 10:15:00'),
+(3, 'bukti-andi.jpg', 240000, 'MENUNGGU_KONFIRMASI', NOW(), NULL);
