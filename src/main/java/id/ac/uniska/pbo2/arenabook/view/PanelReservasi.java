@@ -12,6 +12,8 @@ import java.util.List;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.ListSelectionModel;
+import javax.swing.JFileChooser;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
  *
@@ -71,16 +73,32 @@ public class PanelReservasi extends javax.swing.JPanel {
         pelanggan.forEach(pelangganCombo::addItem);
         lapanganCombo.removeAllItems();
         lapangan.stream().filter(Lapangan::aktif).forEach(lapanganCombo::addItem);
+        pelangganCombo.setSelectedIndex(-1);
+        lapanganCombo.setSelectedIndex(-1);
         model.setData(data);
         perbaruiTombol();
     }
     
+        public void bersihkanForm() {
+        tanggalField.setText("");
+        mulaiField.setText("");
+        selesaiField.setText("");
+    }
     public void info(String teks) { statusLabel.setText(teks); }
     
     public void peringatan(String teks) {
         JOptionPane.showMessageDialog(this, teks, "Tidak Dapat Diproses", JOptionPane.WARNING_MESSAGE);
     }
     public String minta(String pertanyaan) { return JOptionPane.showInputDialog(this, pertanyaan); }
+        public String pilihBukti(String kode) {
+        JFileChooser pemilih = new JFileChooser();
+        pemilih.setDialogTitle("Pilih bukti pembayaran " + kode);
+        pemilih.setFileFilter(new FileNameExtensionFilter(
+                "Gambar atau PDF", "jpg", "jpeg", "png", "pdf"));
+        pemilih.setAcceptAllFileFilterUsed(false);
+        return pemilih.showOpenDialog(this) == JFileChooser.APPROVE_OPTION
+                ? pemilih.getSelectedFile().getName() : null;
+    }
     public boolean konfirmasi(String pertanyaan) {
         return JOptionPane.showConfirmDialog(this, pertanyaan, "Konfirmasi",
                 JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION;

@@ -69,6 +69,7 @@ public class ReservasiController {
             Reservasi r = service.pesan(p.id(), l.id(), Format.parseTanggal(view.getTanggal()),
                     Format.parseJam(view.getMulai()), Format.parseJam(view.getSelesai()));
             muat();
+            view.bersihkanForm();
             view.info(r.kode() + " dibuat. Biaya " + Format.rupiah(r.biaya()));
         } catch (DateTimeParseException e) {
             view.peringatan("Format: tanggal dd/mm/yyyy, jam HH:mm (contoh 19:00).");
@@ -78,12 +79,12 @@ public class ReservasiController {
     private void bayar() {
         BarisReservasi r = view.getTerpilih();
         if (r == null) return;
-        String bukti = view.minta("Nama file bukti pembayaran " + r.kode() + ":");
+        String bukti = view.pilihBukti(r.kode());
         if (bukti == null) return;
         String jumlah = view.minta("Jumlah dibayar (angka saja), biaya " + Format.rupiah(r.biaya()));
         if (jumlah == null) return;
         try {
-            service.catatPembayaran(r.id(), bukti, Double.parseDouble(jumlah.trim()));
+            service.catatPembayaran(r.id(), bukti, Double.parseDouble(jumlah.trim().replace(".", "")));
             muat();
             view.info("Pembayaran " + r.kode() + " dicatat, menunggu konfirmasi.");
         } catch (NumberFormatException e) {
