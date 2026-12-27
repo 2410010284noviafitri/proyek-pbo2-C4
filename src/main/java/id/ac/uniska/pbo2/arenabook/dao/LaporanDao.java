@@ -13,5 +13,5 @@ public interface LaporanDao {
     /** Semua reservasi yang belum dibatalkan, untuk halaman Reservasi. */
     List<BarisReservasi> berjalan();
 
-    List<RekapLapangan> rekapLapangan(LocalDate dari, LocalDate sampai);
+   List<RekapLapangan> rekapLapangan(LocalDate dari, LocalDate sampai, StatusReservasi status);
 }

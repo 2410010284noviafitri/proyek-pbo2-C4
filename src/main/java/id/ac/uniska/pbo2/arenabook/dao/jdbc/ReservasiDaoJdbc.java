@@ -66,38 +66,48 @@ public class ReservasiDaoJdbc implements ReservasiDao {
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """;
 
-        try (Connection conn = Database.getConnection();
-             PreparedStatement ps = conn.prepareStatement(
-                     sql, Statement.RETURN_GENERATED_KEYS)) {
+        try (Connection conn = Database.getConnection()) {
 
-            ps.setString(1, r.kode());
-            ps.setInt(2, r.pelangganId());
-            ps.setInt(3, r.lapanganId());
-            ps.setDate(4, Date.valueOf(r.tanggal()));
-            ps.setTime(5, Time.valueOf(r.jamMulai()));
-            ps.setTime(6, Time.valueOf(r.jamSelesai()));
-            ps.setString(7, r.status().name());
-            ps.setDouble(8, r.biaya());
+            conn.setAutoCommit(false);
 
-            ps.executeUpdate();
+            try (PreparedStatement ps = conn.prepareStatement(
+                         sql, Statement.RETURN_GENERATED_KEYS);
+                 PreparedStatement ubahKode = conn.prepareStatement(
+                         "UPDATE reservasi SET kode = ? WHERE id = ?")) {
 
-            try (ResultSet keys = ps.getGeneratedKeys()) {
-                if (keys.next()) {
-                    return new Reservasi(
-                            keys.getInt(1),
-                            r.kode(),
-                            r.pelangganId(),
-                            r.lapanganId(),
-                            r.tanggal(),
-                            r.jamMulai(),
-                            r.jamSelesai(),
-                            r.status(),
-                            r.biaya()
-                    );
+                ps.setString(1, "TMP-" + System.nanoTime()); // kode sementara
+                ps.setInt(2, r.pelangganId());
+                ps.setInt(3, r.lapanganId());
+                ps.setDate(4, Date.valueOf(r.tanggal()));
+                ps.setTime(5, Time.valueOf(r.jamMulai()));
+                ps.setTime(6, Time.valueOf(r.jamSelesai()));
+                ps.setString(7, r.status().name());
+                ps.setDouble(8, r.biaya());
+                ps.executeUpdate();
+
+                int id;
+                try (ResultSet keys = ps.getGeneratedKeys()) {
+                    if (!keys.next()) {
+                        throw new SQLException("ID reservasi baru tidak ditemukan.");
+                    }
+                    id = keys.getInt(1);
                 }
-            }
 
-            throw new SQLException("ID reservasi baru tidak ditemukan.");
+                String kode = String.format("RSV-%04d", id);
+                ubahKode.setString(1, kode);
+                ubahKode.setInt(2, id);
+                ubahKode.executeUpdate();
+
+                conn.commit();
+
+                return new Reservasi(id, kode, r.pelangganId(), r.lapanganId(),
+                        r.tanggal(), r.jamMulai(), r.jamSelesai(),
+                        r.status(), r.biaya());
+
+            } catch (SQLException e) {
+                conn.rollback();
+                throw e;
+            }
 
         } catch (SQLException e) {
             throw new DataAksesException("Gagal menambahkan reservasi.", e);

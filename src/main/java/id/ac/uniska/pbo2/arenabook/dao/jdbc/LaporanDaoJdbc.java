@@ -46,21 +46,25 @@ public class LaporanDaoJdbc implements LaporanDao {
     }
 
     @Override
-    public List<RekapLapangan> rekapLapangan(LocalDate dari, LocalDate sampai) {
+    public List<RekapLapangan> rekapLapangan(LocalDate dari, LocalDate sampai, StatusReservasi status) {
+        // "Semua status" = semua kecuali yang dibatalkan
+        String syarat = status == null ? "r.status <> ?" : "r.status = ?";
+        StatusReservasi nilai = status == null ? StatusReservasi.DIBATALKAN : status;
         String sql = """
                 SELECT l.nama, l.jenis_olahraga, COUNT(r.id) AS jumlah,
                        SUM(TIMESTAMPDIFF(HOUR, r.jam_mulai, r.jam_selesai)) AS total_jam,
                        SUM(CASE WHEN r.status = 'DIKONFIRMASI' THEN r.biaya ELSE 0 END) AS pendapatan
                 FROM reservasi r
                 JOIN lapangan l ON l.id = r.lapangan_id
-                WHERE r.tanggal BETWEEN ? AND ? AND r.status <> 'DIBATALKAN'
+                WHERE r.tanggal BETWEEN ? AND ? AND %s
                 GROUP BY l.id, l.nama, l.jenis_olahraga
                 ORDER BY jumlah DESC, l.nama
-                """;
+                """.formatted(syarat);
         try (Connection conn = Database.buka();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setObject(1, dari);
             ps.setObject(2, sampai);
+            ps.setString(3, nilai.name());
             try (ResultSet rs = ps.executeQuery()) {
                 List<RekapLapangan> hasil = new ArrayList<>();
                 while (rs.next()) {

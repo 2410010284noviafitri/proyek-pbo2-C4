@@ -48,7 +48,7 @@ public class LaporanController {
                     .sum();
             view.tampilkan(
                     daftar,
-                    dao.rekapLapangan(dari, sampai),
+                    dao.rekapLapangan(dari, sampai, view.getStatus()),
                     daftar.size() + " reservasi, terkonfirmasi " + Format.rupiah(lunas)
             );
         } catch (DateTimeParseException e) {
