@@ -18,7 +18,7 @@ CREATE TABLE pengguna (
   terkunci_sampai DATETIME NULL,
   PRIMARY KEY (id),
   UNIQUE (username),
-  CHECK (peran IN ('ADMIN', 'PELANGGAN'))
+  CHECK (peran IN ('ADMIN', 'PELANGGAN', 'PETUGAS', 'KEPALA'))
 ) ENGINE=InnoDB;
 
 CREATE TABLE lapangan (
@@ -106,3 +106,8 @@ INSERT INTO pembayaran (reservasi_id, bukti_pembayaran, jumlah, status, tanggal_
 VALUES
 (1, 'bukti-budi.jpg', 300000, 'DIKONFIRMASI', '2026-12-18 10:00:00', '2026-12-18 10:15:00'),
 (3, 'bukti-andi.jpg', 240000, 'MENUNGGU_KONFIRMASI', NOW(), NULL);
+
+-- Akun login: petugas123 dan kepala123
+INSERT INTO pengguna (username, password_hash, peran, percobaan_gagal) VALUES
+('petugas', '120000:lT7R4qqw8i4aG76t5iyMqw==:hBtBeQDGUvILT+iXubH79OW4XXYaeZcPwL/FqiTpCDg=', 'PETUGAS', 0),
+('kepala', '120000:ezOvHJhtvj8QCg0JpRNqxQ==:X9UYhrBtDedy/gzanEp3UYlvl4r/tWZIyTO6xDCG5IM=', 'KEPALA', 0);
