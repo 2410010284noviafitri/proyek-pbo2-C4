@@ -1,57 +1,32 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package id.ac.uniska.pbo2.arenabook.view;
 
-import id.ac.uniska.pbo2.arenabook.dao.DataAksesException;
-import id.ac.uniska.pbo2.arenabook.model.Pengguna;
-import id.ac.uniska.pbo2.arenabook.service.AuthService;
-import id.ac.uniska.pbo2.arenabook.service.LoginException;
-import java.util.Arrays;
-import java.util.function.Consumer;
-import javax.swing.JOptionPane;
-
-/**
- *
- * @author user
- */
 public class FormLogin extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormLogin.class.getName());
 
-    private AuthService auth;
-    private Consumer<Pengguna> saatBerhasil;
+    private static final java.util.logging.Logger logger =
+            java.util.logging.Logger.getLogger(FormLogin.class.getName());
 
-    public FormLogin(AuthService auth, Consumer<Pengguna> saatBerhasil) {
+    public FormLogin() {
         initComponents();
         rapikan();
-        this.auth = auth;
-        this.saatBerhasil = saatBerhasil;
         getRootPane().setDefaultButton(masukButton);
         setSize(760, 460);
         setLocationRelativeTo(null);
-                sandiField.setText("");
+        sandiField.setText("");
         lihatCheck.addActionListener(e ->
                 sandiField.setEchoChar(lihatCheck.isSelected() ? (char) 0 : '\u2022'));
     }
 
-    private void masuk() {
-        char[] sandi = sandiField.getPassword();
-        try {
-            Pengguna pengguna = auth.login(usernameField.getText(), sandi);
-            dispose();
-            saatBerhasil.accept(pengguna);
-        } catch (LoginException | DataAksesException e) {
-            JOptionPane.showMessageDialog(this, e.getMessage(), "Gagal masuk",
-                    JOptionPane.WARNING_MESSAGE);
-            sandiField.setText("");
-        } finally {
-            Arrays.fill(sandi, '\0');
-        }
+    public javax.swing.JButton getMasukButton() { return masukButton; }
+    public String getUsername() { return usernameField.getText(); }
+    public char[] getSandi() { return sandiField.getPassword(); }
+
+    public void gagal(String pesan) {
+        javax.swing.JOptionPane.showMessageDialog(this, pesan, "Gagal masuk",
+                javax.swing.JOptionPane.WARNING_MESSAGE);
+        sandiField.setText("");
     }
-    
-        private void rapikan() {
+
+    private void rapikan() {
         java.awt.Color biru = new java.awt.Color(173, 216, 230);
 
         // panel kiri: tulisan pas di tengah
@@ -86,8 +61,17 @@ public class FormLogin extends javax.swing.JFrame {
             c.insets = new java.awt.Insets(atas, 48, 4, 48);
             panelKanan.add(k, c);
         }
-    }
-        
+    
+
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">
+    // ... biarkan initComponents() milikmu apa adanya ...
+    // </editor-fold>
+
+    // Variables declaration - do not modify
+    // ... biarkan deklarasi variabel milikmu apa adanya ...
+    // End of variables declaration
+}
+     
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
@@ -154,7 +138,7 @@ public class FormLogin extends javax.swing.JFrame {
         masukButton.setBackground(new java.awt.Color(173, 216, 230));
         masukButton.setForeground(new java.awt.Color(13, 59, 102));
         masukButton.setText("Masuk");
-        masukButton.addActionListener(this::masukButtonActionPerformed);
+        masukButton.addActionListener(this::none);
 
         javax.swing.GroupLayout panelKananLayout = new javax.swing.GroupLayout(panelKanan);
         panelKanan.setLayout(panelKananLayout);
@@ -201,9 +185,9 @@ public class FormLogin extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void masukButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_masukButtonActionPerformed
-        masuk();
-    }//GEN-LAST:event_masukButtonActionPerformed
+    private void none(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_none
+       
+    }//GEN-LAST:event_none
 
   
 

@@ -4,4 +4,4 @@
  */
 package id.ac.uniska.pbo2.arenabook.model;
 
-public enum Peran { PETUGAS, KEPALA }
+public enum Peran { ADMIN, PETUGAS }

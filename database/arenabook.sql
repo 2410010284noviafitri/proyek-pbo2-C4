@@ -107,7 +107,11 @@ VALUES
 (1, 'bukti-budi.jpg', 300000, 'DIKONFIRMASI', '2026-12-18 10:00:00', '2026-12-18 10:15:00'),
 (3, 'bukti-andi.jpg', 240000, 'MENUNGGU_KONFIRMASI', NOW(), NULL);
 
--- Akun login: petugas123 dan kepala123
+-- Akun login: admin123 dan petugas123
 INSERT INTO pengguna (username, password_hash, peran, percobaan_gagal) VALUES
-('petugas', '120000:lT7R4qqw8i4aG76t5iyMqw==:hBtBeQDGUvILT+iXubH79OW4XXYaeZcPwL/FqiTpCDg=', 'PETUGAS', 0),
-('kepala', '120000:ezOvHJhtvj8QCg0JpRNqxQ==:X9UYhrBtDedy/gzanEp3UYlvl4r/tWZIyTO6xDCG5IM=', 'KEPALA', 0);
+('admin', '120000:foZ+GkrQjB+qXpHsj+jI+Q==:oXliBbzEGw5E8057uo3MnpTWzpasxjWqi6o5+EMVur8=', 'ADMIN', 0),
+('petugas', '120000:lT7R4qqw8i4aG76t5iyMqw==:hBtBeQDGUvILT+iXubH79OW4XXYaeZcPwL/FqiTpCDg=', 'PETUGAS', 0);
+
+UPDATE pengguna SET password_hash = '120000:foZ+GkrQjB+qXpHsj+jI+Q==:oXliBbzEGw5E8057uo3MnpTWzpasxjWqi6o5+EMVur8=',
+    peran = 'ADMIN', percobaan_gagal = 0, terkunci_sampai = NULL
+WHERE username = 'admin';

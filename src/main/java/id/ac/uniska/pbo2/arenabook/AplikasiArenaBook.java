@@ -20,6 +20,7 @@ import id.ac.uniska.pbo2.arenabook.service.AuthService;
 import id.ac.uniska.pbo2.arenabook.service.ReservasiService;
 import id.ac.uniska.pbo2.arenabook.view.FormLogin;
 import id.ac.uniska.pbo2.arenabook.view.JendelaUtama;
+import id.ac.uniska.pbo2.arenabook.controller.LoginController;
 import java.time.Clock;
 import javax.swing.Box;
 import javax.swing.JButton;
@@ -36,11 +37,13 @@ public class AplikasiArenaBook {
         SwingUtilities.invokeLater(AplikasiArenaBook::mulai);
     }
 
-    private static void mulai() {
+   private static void mulai() {
         AuthService auth = new AuthService(new PenggunaDaoJdbc(), Clock.systemDefaultZone());
-        new FormLogin(auth, AplikasiArenaBook::bukaDashboard).setVisible(true);
+        FormLogin form = new FormLogin();
+        new LoginController(auth, form, AplikasiArenaBook::bukaDashboard);
+        form.setVisible(true);
     }
-
+   
     private static void bukaDashboard(Pengguna pengguna) {
         LapanganDao lapanganDao = new LapanganDaoJdbc();
         PelangganDao pelangganDao = new PelangganDaoJdbc();
@@ -50,6 +53,7 @@ public class AplikasiArenaBook {
                 reservasiDao, Clock.systemDefaultZone());
 
         JendelaUtama jendela = new JendelaUtama("ArenaBook");
+        jendela.setTitle("ArenaBook - " + pengguna.username() + " (" + pengguna.peran() + ")");
         new LapanganController(lapanganDao, jendela.getLapanganPanel());
         new PelangganController(pelangganDao, jendela.getPelangganPanel());
         ReservasiController reservasi = new ReservasiController(service, pelangganDao,
@@ -57,14 +61,12 @@ public class AplikasiArenaBook {
         LaporanController laporan = new LaporanController(laporanDao, jendela.getLaporanPanel());
         jendela.saatTabDibuka(reservasi::segarkan, laporan::segarkan);
 
-        // kepala hanya melihat Laporan
-        if (pengguna.peran() == Peran.KEPALA) {
+        // petugas hanya Data Pelanggan dan Reservasi
+        if (pengguna.peran() == Peran.PETUGAS) {
             JTabbedPane tab = (JTabbedPane) SwingUtilities.getAncestorOfClass(
                     JTabbedPane.class, jendela.getLaporanPanel());
             tab.remove(jendela.getLapanganPanel());
-            tab.remove(jendela.getPelangganPanel());
-            tab.remove(jendela.getReservasiPanel());
-            laporan.segarkan();
+            tab.remove(jendela.getLaporanPanel());
         }
 
         // tombol Keluar
