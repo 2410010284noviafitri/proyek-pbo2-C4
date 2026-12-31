@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 public class PenggunaDaoJdbc implements PenggunaDao {
     @Override
     public Pengguna cariUsername(String username) {
-        String sql = "SELECT * FROM pengguna WHERE username = ? AND peran IN ('PETUGAS','KEPALA')";
+       String sql = "SELECT * FROM pengguna WHERE username = ? AND peran IN ('ADMIN','PETUGAS')";
         try (Connection conn = Database.buka();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, username);

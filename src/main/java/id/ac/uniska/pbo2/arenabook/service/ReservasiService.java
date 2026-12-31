@@ -69,6 +69,8 @@ public class ReservasiService {
         cek(r.status() == StatusReservasi.MENUNGGU_PEMBAYARAN
                 || r.status() == StatusReservasi.MENUNGGU_KONFIRMASI,
                 "Reservasi ini tidak bisa dibatalkan.");
+        cek(LocalDateTime.of(r.tanggal(), r.jamMulai()).isAfter(LocalDateTime.now(jam)),
+                "Reservasi yang sudah dimulai tidak bisa dibatalkan.");
         reservasiDao.ubahStatus(reservasiId, StatusReservasi.DIBATALKAN);
     }
 
