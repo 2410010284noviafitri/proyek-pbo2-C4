@@ -16,6 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ReservasiServiceTest {
+
     private ReservasiService service;
     private DaoTiruan reservasi;
     private final LocalDate besok = LocalDate.of(2026, 12, 22);
@@ -34,35 +35,42 @@ class ReservasiServiceTest {
         return service.pesan(1, lapanganId, besok, LocalTime.of(mulai, 0), LocalTime.of(selesai, 0));
     }
 
-    @Test void biayaDihitungDariDurasi() {
+    @Test
+    void biayaDihitungDariDurasi() {
         assertEquals(300000, pesan(1, 19, 21).biaya());
     }
 
-    @Test void jadwalBentrokDitolak() {
+    @Test
+    void jadwalBentrokDitolak() {
         pesan(1, 19, 21);
         assertThrows(AturanReservasiException.class, () -> pesan(1, 20, 22));
     }
 
-    @Test void lapanganNonaktifDitolak() {
+    @Test
+    void lapanganNonaktifDitolak() {
         assertThrows(AturanReservasiException.class, () -> pesan(2, 10, 11));
     }
 
-    @Test void jamTerbalikDitolak() {
+    @Test
+    void jamTerbalikDitolak() {
         assertThrows(AturanReservasiException.class, () -> pesan(1, 21, 19));
     }
 
-    @Test void tanggalLewatDitolak() {
+    @Test
+    void tanggalLewatDitolak() {
         assertThrows(AturanReservasiException.class, () -> service.pesan(1, 1,
                 LocalDate.of(2026, 12, 1), LocalTime.of(10, 0), LocalTime.of(11, 0)));
     }
 
-    @Test void jumlahBayarSalahDitolak() {
+    @Test
+    void jumlahBayarSalahDitolak() {
         int id = pesan(1, 19, 21).id();
         assertThrows(AturanReservasiException.class,
                 () -> service.catatPembayaran(id, "bukti.jpg", 1000));
     }
 
-    @Test void konfirmasiMengubahKeduaStatus() {
+    @Test
+    void konfirmasiMengubahKeduaStatus() {
         int id = pesan(1, 19, 21).id();
         service.catatPembayaran(id, "bukti.jpg", 300000);
         service.konfirmasi(id);
@@ -70,10 +78,31 @@ class ReservasiServiceTest {
         assertEquals(StatusPembayaran.DIKONFIRMASI, reservasi.cariPembayaran(id).status());
     }
 
-    @Test void penolakanKembaliMenungguPembayaran() {
+    @Test
+    void penolakanKembaliMenungguPembayaran() {
         int id = pesan(1, 19, 21).id();
         service.catatPembayaran(id, "bukti.jpg", 300000);
         service.tolak(id, "Bukti buram");
         assertEquals(StatusReservasi.MENUNGGU_PEMBAYARAN, reservasi.cariId(id).status());
     }
+
+    @Test
+    void reservasiYangSudahDimulaiTidakBisaDibatalkan() {
+        int id = pesan(1, 19, 21).id();
+
+        Clock lewat = Clock.fixed(
+                Instant.parse("2026-12-23T00:00:00Z"),
+                ZoneOffset.UTC
+        );
+
+        ReservasiService nanti = new ReservasiService(
+                null, null, reservasi, lewat
+        );
+
+        assertThrows(
+                AturanReservasiException.class,
+                () -> nanti.batalkan(id)
+        );
+    }
+
 }
