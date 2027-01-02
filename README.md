@@ -127,7 +127,7 @@ Aplikasi desktop reservasi lapangan olahraga berbasis Java (Swing & JDBC) dengan
    - Klik kanan proyek → **Clean and Build** (tunggu sampai muncul `BUILD SUCCESS`), lalu jalankan **`AplikasiArenaBook.java`** (atau tekan **F6**).
    - **Login Aplikasi:**
      - **Petugas:** `petugas` / `petugas123`
-     - **Kepala:** `kepala` / `kepala123`
+     - **Admin:** `admin` / `admin123`
    - **Menjalankan Unit Test:** klik kanan proyek di NetBeans → **Test** (target: seluruh 8 unit test di `ReservasiServiceTest` lulus; *test* memakai data tiruan di memori sehingga MySQL boleh mati).
 
 ---
