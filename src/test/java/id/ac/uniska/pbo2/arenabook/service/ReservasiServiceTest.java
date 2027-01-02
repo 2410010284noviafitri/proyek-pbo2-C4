@@ -12,6 +12,7 @@ import java.time.LocalTime;
 import java.time.ZoneOffset;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -75,5 +76,29 @@ class ReservasiServiceTest {
         service.catatPembayaran(id, "bukti.jpg", 300000);
         service.tolak(id, "Bukti buram");
         assertEquals(StatusReservasi.MENUNGGU_PEMBAYARAN, reservasi.cariId(id).status());
+    }
+
+    @Test void reservasiBersambunganDiterima() {
+        pesan(1, 10, 11);
+        assertDoesNotThrow(() -> pesan(1, 11, 12));
+    }
+
+    @Test void reservasiBisaDibatalkan() {
+        int id = pesan(1, 10, 11).id();
+        service.batalkan(id);
+        assertEquals(StatusReservasi.DIBATALKAN, reservasi.cariId(id).status());
+    }
+
+    @Test void jadwalBisaDipesanLagiSetelahDibatalkan() {
+        int id = pesan(1, 10, 11).id();
+        service.batalkan(id);
+        assertDoesNotThrow(() -> pesan(1, 10, 11));
+    }
+
+    @Test void reservasiDikonfirmasiTidakBisaDibatalkan() {
+        int id = pesan(1, 19, 21).id();
+        service.catatPembayaran(id, "bukti.jpg", 300000);
+        service.konfirmasi(id);
+        assertThrows(AturanReservasiException.class, () -> service.batalkan(id));
     }
 }
